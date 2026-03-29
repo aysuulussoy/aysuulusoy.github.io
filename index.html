@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aysu Ulusoy — Portfolio</title>
+
+  <!-- Google Fonts: Playfair Display for headings, Lato for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@300;400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =============================================
+       1. CSS VARIABLES (Global Colors & Settings)
+       ============================================= */
+    :root {
+      --bg:        #0f1117;       /* main page background  */
+      --surface:   #191c26;       /* card / section bg     */
+      --border:    #272b38;       /* subtle borders        */
+      --accent:    #7eb8a4;       /* sage-green accent     */
+      --accent-2:  #c9a96e;       /* warm gold accent      */
+      --text:      #e8e8e8;       /* body text             */
+      --muted:     #8a8fa3;       /* secondary / muted     */
+      --heading:   #ffffff;       /* section headings      */
+
+      --radius:    12px;          /* card corner radius    */
+      --gap:       2rem;          /* standard gap          */
+      --max-width: 860px;         /* content max width     */
+    }
+
+    /* =============================================
+       2. RESET & BASE
+       ============================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;    /* smooth anchor scrolling */
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Lato', sans-serif;
+      font-weight: 400;
+      line-height: 1.75;
+      font-size: 1rem;
+    }
+
+    /* =============================================
+       3. LAYOUT UTILITY
+       ============================================= */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Every section gets vertical breathing room */
+    section {
+      padding: 5rem 0;
+    }
+
+    /* Alternating background for visual rhythm */
+    section:nth-child(even) {
+      background-color: var(--surface);
+    }
+
+    /* =============================================
+       4. NAVIGATION (Top Bar)
+       ============================================= */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(15, 17, 23, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    nav .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover {
+      color: var(--accent);
+    }
+
+    /* =============================================
+       5. HERO SECTION
+       ============================================= */
+    #hero {
+      background-color: var(--bg);
+      padding: 7rem 0 6rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative background circle */
+    #hero::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(126, 184, 164, 0.07), transparent 70%);
+      top: -100px;
+      right: -100px;
+      pointer-events: none;
+    }
+
+    .hero-label {
+      display: inline-block;
+      background-color: rgba(126, 184, 164, 0.12);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border-radius: 50px;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(126, 184, 164, 0.25);
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 3.6rem); /* responsive font size */
+      color: var(--heading);
+      line-height: 1.2;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-title {
+      font-size: 1.1rem;
+      color: var(--accent-2);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-intro {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      padding: 0.7rem 1.8rem;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: background-color 0.25s, color 0.25s;
+    }
+
+    .hero-cta:hover {
+      background-color: var(--accent);
+      color: var(--bg);
+    }
+
+    /* =============================================
+       6. SECTION HEADING STYLE
+       ============================================= */
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2rem);
+      color: var(--heading);
+      margin-bottom: 2.5rem;
+    }
+
+    /* A thin decorative line under the title */
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 2px;
+      background-color: var(--accent);
+      margin-top: 0.6rem;
+    }
+
+    /* =============================================
+       7. ABOUT SECTION
+       ============================================= */
+    #about p {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.85;
+    }
+
+    /* =============================================
+       8. EDUCATION SECTION
+       ============================================= */
+    .edu-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      max-width: 680px;
+      transition: border-color 0.2s;
+    }
+
+    .edu-card:hover {
+      border-color: var(--accent);
+    }
+
+    .edu-school {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--heading);
+      margin-bottom: 0.3rem;
+    }
+
+    .edu-degree {
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .edu-minor {
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .edu-year {
+      background-color: rgba(201, 169, 110, 0.12);
+      color: var(--accent-2);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.35rem 0.8rem;
+      border-radius: 50px;
+      border: 1px solid rgba(201, 169, 110, 0.25);
+      white-space: nowrap;
+      align-self: flex-start;
+    }
+
+    /* =============================================
+       9. EXPERIENCE SECTION
+       ============================================= */
+    .exp-card {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      max-width: 680px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .exp-card:hover {
+      box-shadow: 0 4px 24px rgba(126, 184, 164, 0.08);
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .exp-company {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--heading);
+    }
+
+    .exp-role {
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-top: 0.15rem;
+    }
+
+    .exp-period {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background-color: var(--surface);
+      padding: 0.3rem 0.75rem;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .exp-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .exp-list li {
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    /* Custom bullet using ::before pseudo-element */
+    .exp-list li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.8rem;
+      top: 0.05rem;
+    }
+
+    /* =============================================
+       10. PROJECTS SECTION (Card Grid)
+       ============================================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 30px rgba(126, 184, 164, 0.1);
+    }
+
+    .project-icon {
+      font-size: 1.5rem;           /* emoji icon */
+      line-height: 1;
+    }
+
+    .project-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--heading);
+    }
+
+    .project-tech {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-2);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      flex: 1;                      /* push tag to bottom */
+    }
+
+    /* =============================================
+       11. SKILLS SECTION (Badge Tags)
+       ============================================= */
+    .skills-group {
+      margin-bottom: 2rem;
+    }
+
+    .skills-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skills-category {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.82rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .badge:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* =============================================
+       12. CERTIFICATIONS
+       ============================================= */
+    .cert-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 560px;
+    }
+
+    .cert-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color 0.2s;
+    }
+
+    .cert-item:hover {
+      border-color: var(--accent);
+    }
+
+    .cert-dot {
+      width: 8px;
+      height: 8px;
+      min-width: 8px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      margin-top: 0.5rem;
+    }
+
+    .cert-name {
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .cert-issuer {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 0.15rem;
+    }
+
+    /* =============================================
+       13. LANGUAGES
+       ============================================= */
+    .lang-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .lang-card {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.75rem;
+      text-align: center;
+      min-width: 130px;
+      transition: border-color 0.2s;
+    }
+
+    .lang-card:hover {
+      border-color: var(--accent);
+    }
+
+    .lang-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--heading);
+      margin-bottom: 0.25rem;
+    }
+
+    .lang-level {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    /* =============================================
+       14. CONTACT SECTION
+       ============================================= */
+    #contact {
+      text-align: center;
+    }
+
+    #contact .section-title::after {
+      margin: 0.6rem auto 0;
+    }
+
+    .contact-subtitle {
+      color: var(--muted);
+      max-width: 420px;
+      margin: 0 auto 2.5rem;
+      font-size: 1rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.6rem;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+    }
+
+    .contact-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: rgba(126, 184, 164, 0.06);
+    }
+
+    .contact-btn.primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+    }
+
+    .contact-btn.primary:hover {
+      background-color: transparent;
+      color: var(--accent);
+    }
+
+    .contact-location {
+      margin-top: 2rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* =============================================
+       15. FOOTER
+       ============================================= */
+    footer {
+      background-color: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer span {
+      color: var(--accent);
+    }
+
+    /* =============================================
+       16. RESPONSIVE — MOBILE (max 600px)
+       ============================================= */
+    @media (max-width: 600px) {
+
+      section {
+        padding: 3.5rem 0;
+      }
+
+      nav ul {
+        gap: 1rem;
+      }
+
+      .hero-name {
+        font-size: 2rem;
+      }
+
+      .edu-card,
+      .exp-card {
+        flex-direction: column;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lang-grid {
+        flex-direction: column;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===============================================
+       NAVIGATION
+       =============================================== -->
+  <nav>
+    <div class="container">
+      <a href="#hero" class="logo">Aysu Ulusoy</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <!-- ===============================================
+       HERO
+       =============================================== -->
+  <section id="hero">
+    <div class="container">
+      <span class="hero-label">Available for Opportunities</span>
+      <h1 class="hero-name">Aysu Ulusoy</h1>
+      <p class="hero-title">Computer Engineering Student</p>
+      <p class="hero-intro">
+        3rd year Computer Engineering student at MEF University, pursuing a minor
+        in Data Science and AI. Interested in backend development, data-driven
+        systems, scalable software, and AI-supported workflows.
+      </p>
+      <a href="#contact" class="hero-cta">Get in Touch</a>
+    </div>
+  </section>
+
+
+  <!-- ===============================================
+       ABOUT
+       =============================================== -->
+  <section id="about">
+    <div class="container">
+      <p class="section-label">Who I Am</p>
+      <h2 class="section-title">About Me</h2>
+      <p>
+        I am a motivated Computer Engineering student with a strong interest in
+        data, artificial intelligence, and backend systems. I enjoy breaking down
+        complex problems and building practical solutions — whether that means
+        writing clean server-side code, designing efficient algorithms, or
+        exploring how data flows through real-world systems. I consider myself a
+        fast learner who is not afraid to step into unfamiliar territory, and I
+        am always looking for ways to improve both technically and professionally.
+        My goal is to grow into an engineer who can bridge solid fundamentals
+        with modern, data-driven thinking.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ===============================================
+       EDUCATION
+       =============================================== -->
+  <section id="education">
+    <div class="container">
+      <p class="section-label">Academic Background</p>
+      <h2 class="section-title">Education</h2>
+
+      <div class="edu-card">
+        <div>
+          <p class="edu-school">MEF University</p>
+          <p class="edu-degree">B.Sc. Computer Engineering</p>
+          <p class="edu-minor">Minor: Data Science & Artificial Intelligence</p>
+        </div>
+        <span class="edu-year">Graduating 2027</span>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===============================================
+       EXPERIENCE
+       =============================================== -->
+  <section id="experience">
+    <div class="container">
+      <p class="section-label">Work Experience</p>
+      <h2 class="section-title">Experience</h2>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <p class="exp-company">MNT Health Services</p>
+            <p class="exp-role">Software Intern</p>
+          </div>
+          <span class="exp-period">Internship</span>
+        </div>
+        <ul class="exp-list">
+          <li>Observed digital healthcare workflows and how they are structured in a real environment.</li>
+          <li>Gained an understanding of how data moves through software systems in a healthcare context.</li>
+          <li>Supported documentation and process understanding tasks alongside the technical team.</li>
+          <li>Received introductory exposure to system operations and internal tooling.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===============================================
+       PROJECTS
+       =============================================== -->
+  <section id="projects">
+    <div class="container">
+      <p class="section-label">What I've Built</p>
+      <h2 class="section-title">Projects</h2>
+
+      <div class="projects-grid">
+
+        <!-- Project 1 -->
+        <div class="project-card">
+          <span class="project-icon">🗺️</span>
+          <p class="project-name">JavaPathfindingGUI</p>
+          <p class="project-tech">Java · Swing</p>
+          <p class="project-desc">
+            An interactive GUI application that visualises Depth-First Search (DFS)
+            and Breadth-First Search (BFS) algorithms on a grid. Users can place
+            walls and watch the algorithm explore paths step by step.
+          </p>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card">
+          <span class="project-icon">🗜️</span>
+          <p class="project-name">LZW Compression System</p>
+          <p class="project-tech">Python</p>
+          <p class="project-desc">
+            A command-line implementation of the Lempel–Ziv–Welch (LZW) lossless
+            compression algorithm. Encodes and decodes text files, demonstrating
+            practical use of data structures and dictionary-based compression.
+          </p>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card">
+          <span class="project-icon">🎮</span>
+          <p class="project-name">Tic-Tac-Toe Game</p>
+          <p class="project-tech">C</p>
+          <p class="project-desc">
+            A terminal-based two-player Tic-Tac-Toe game written in C. Handles
+            board rendering, input validation, win detection, and draw conditions —
+            a clean exercise in control flow and arrays.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===============================================
+       SKILLS
+       =============================================== -->
+  <section id="skills">
+    <div class="container">
+      <p class="section-label">Technical Toolkit</p>
+      <h2 class="section-title">Skills</h2>
+
+      <div class="skills-group">
+        <p class="skills-category">Programming Languages</p>
+        <div class="badges">
+          <span class="badge">Python</span>
+          <span class="badge">Java</span>
+          <span class="badge">C</span>
+          <span class="badge">JavaScript</span>
+          <span class="badge">SQL</span>
+        </div>
+      </div>
+
+      <div class="skills-group">
+        <p class="skills-category">Web</p>
+        <div class="badges">
+          <span class="badge">HTML</span>
+          <span class="badge">CSS</span>
+        </div>
+      </div>
+
+      <div class="skills-group">
+        <p class="skills-category">Backend</p>
+        <div class="badges">
+          <span class="badge">Node.js</span>
+          <span class="badge">Express</span>
+        </div>
+      </div>
+
+      <div class="skills-group">
+        <p class="skills-category">Concepts</p>
+        <div class="badges">
+          <span class="badge">Data Structures</span>
+          <span class="badge">Algorithms</span>
+          <span class="badge">OOP</span>
+        </div>
+      </div>
+
+      <div class="skills-group">
+        <p class="skills-category">Tools & Environment</p>
+        <div class="badges">
+          <span class="badge">Git</span>
+          <span class="badge">GitHub</span>
+          <span class="badge">Linux</span>
+          <span class="badge">VS Code</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===============================================
+       CERTIFICATIONS
+       =============================================== -->
+  <section id="certifications">
+    <div class="container">
+      <p class="section-label">Continuous Learning</p>
+      <h2 class="section-title">Certifications</h2>
+
+      <ul class="cert-list">
+
+        <li class="cert-item">
+          <span class="cert-dot"></span>
+          <div>
+            <p class="cert-name">Embedded Systems</p>
+            <p class="cert-issuer">University of Colorado Boulder</p>
+          </div>
+        </li>
+
+        <li class="cert-item">
+          <span class="cert-dot"></span>
+          <div>
+            <p class="cert-name">Backend Apps with Node.js and Express</p>
+            <p class="cert-issuer">IBM</p>
+          </div>
+        </li>
+
+        <li class="cert-item">
+          <span class="cert-dot"></span>
+          <div>
+            <p class="cert-name">SQL for Data Science</p>
+            <p class="cert-issuer">IBM</p>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- ===============================================
+       LANGUAGES
+       =============================================== -->
+  <section id="languages">
+    <div class="container">
+      <p class="section-label">Communication</p>
+      <h2 class="section-title">Languages</h2>
+
+      <div class="lang-grid">
+        <div class="lang-card">
+          <p class="lang-name">English</p>
+          <p class="lang-level">Fluent</p>
+        </div>
+        <div class="lang-card">
+          <p class="lang-name">German</p>
+          <p class="lang-level">Basic</p>
+        </div>
+        <div class="lang-card">
+          <p class="lang-name">Italian</p>
+          <p class="lang-level">Basic</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===============================================
+       CONTACT
+       =============================================== -->
+  <section id="contact">
+    <div class="container">
+      <p class="section-label">Let's Connect</p>
+      <h2 class="section-title">Contact</h2>
+      <p class="contact-subtitle">
+        Open to internship opportunities, collaborations, or just a friendly
+        conversation about tech.
+      </p>
+
+      <div class="contact-links">
+        <a href="mailto:your@email.com" class="contact-btn primary">✉ Email Me</a>
+        <a href="https://linkedin.com/in/yourprofile" target="_blank" class="contact-btn">in LinkedIn</a>
+        <a href="https://github.com/yourusername" target="_blank" class="contact-btn">⌥ GitHub</a>
+      </div>
+
+      <p class="contact-location">📍 Istanbul, Turkey</p>
+    </div>
+  </section>
+
+
+  <!-- ===============================================
+       FOOTER
+       =============================================== -->
+  <footer>
+    <div class="container">
+      <p>Designed &amp; built by <span>Aysu Ulusoy</span> — 2025</p>
+    </div>
+  </footer>
+
+</body>
+</html>
